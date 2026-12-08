@@ -8,6 +8,9 @@
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Go](https://img.shields.io/badge/built%20with-Go-00ADD8)
+[![Download](https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20Download-latest%20release-brightgreen)](https://github.com/007Style/lsawake/releases/latest)
+
+**Your Mac is exhausted. Something won't let it sleep. Let's find the culprit. 🕵️**
 
 </div>
 
@@ -34,6 +37,14 @@
 | Windows | 🟡 Partial | powercfg /requests (needs an elevated prompt); no PID or duration is available |
 
 > Honest status: each build is cross-compiled for all six targets (macOS / Linux / Windows × amd64 / arm64), but it is **only run live on the platform marked as tested** in the release notes. Platforms marked Partial/n/a say so at runtime instead of failing mysteriously.
+
+## 🎭 When you would reach for it
+
+| Situation | What happens |
+|---|---|
+| 😤 The lid is closed, the fans are spinning, and the battery is at 40%. | `lsawake` points at the process holding the pillow over your Mac's face. |
+| 📞 Teams said the call ended an hour ago. | `lsawake` shows the call assertion is still there — and for how long. |
+| 🤖 You run overnight jobs. | `lsawake -q` returns a plain exit code, so a script can wait until nothing is holding the machine awake. |
 
 ---
 
@@ -165,6 +176,12 @@ lsawake/
 ├── LICENSE          ← MIT
 └── README.md        ← you are here
 ```
+
+---
+
+## 🎉 Fun fact
+
+The built-in `caffeinate` command works by creating exactly the kind of assertion `lsawake` lists. Try it: run `caffeinate -t 60 &`, then `lsawake` — you will watch `caffeinate` show up as the culprit, with its own reason attached. (That is how this tool was tested.)
 
 ---
 
